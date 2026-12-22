@@ -1,32 +1,23 @@
 ---
-title: Saunum
 description: Instructions on how to integrate Saunum sauna control units into Home Assistant.
-ha_iot_class: Local Polling
 ha_release: 2025.12
-ha_codeowners:
-  - '@mettolen'
 ha_domain: saunum
-ha_integration_type: device
-ha_config_flow: true
-ha_quality_scale: platinum
 related:
   - url: https://www.saunum.com/
     title: Saunum
   - url: https://saunum.com/en/product/control-devices/
     title: Saunum Leil product page
-ha_category: []
-ha_platforms:
-  - binary_sensor
-  - climate
-  - diagnostics
-  - light
-  - number
-  - sensor
 ---
 
 The **Saunum** {% term integration %} integrates your [Saunum Leil](https://saunum.com/en/product/control-devices/) sauna control unit with Home Assistant. [Saunum](https://saunum.com/) is an Estonian company that creates advanced sauna heaters and control systems with smart features.
 
 With the Leil control unit, you can precisely control temperature, customize your sauna experience, and monitor your sauna's operation.
+
+## Supported devices
+
+The following devices are known to be supported by the integration:
+
+- Saunum Leil touch screen control panel
 
 ## Prerequisites
 
@@ -158,7 +149,7 @@ The **Saunum** integration provides the following entities.
 - **Fan duration**
   - **Description**: Configure how long the sauna air circulation fan runs before automatically turning off.
   - **Unit**: Minutes
-  - **Range**: 1-30 minutes
+  - **Range**: 1-15 minutes
   - **Default**: 15 minutes when not set
   - **Remarks**: Cannot be changed during an active sauna session.
 
@@ -175,7 +166,7 @@ The **Saunum** integration provides the following entities.
 - **On time**
   - **Description**: Total accumulated operating time of the Leil touch screen control panel since last restart.
   - **Unit**: Seconds
-  - **Remarks**: This sensor is disabled by default. Enable it in the entity settings if you want to track usage statistics.
+  - **Remarks**: This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable it in the entity settings if you want to track usage statistics.
 
 ### Binary sensors
 
@@ -224,13 +215,9 @@ The **Saunum** integration provides the following entities.
 Monitor the alarm binary sensors regularly. Any active alarm sensor indicates a potential safety or operational issue that should be addressed immediately. The sauna heater will automatically shut down when safety alarms are triggered.
 {% endimportant %}
 
-## Supported devices
+{% include integrations/actions.md %}
 
-The following devices are known to be supported by the integration:
-
-- Saunum Leil touch screen control panel
-
-## Automations
+## Examples
 
 Examples of automations you can create using the Saunum integration.
 
@@ -239,84 +226,48 @@ Examples of automations you can create using the Saunum integration.
 Send a notification and turn on the sauna light when the target temperature is reached.
 
 <!-- markdownlint-disable MD034 -->
-{% my blueprint_import badge blueprint_url="https://gist.github.com/mettolen/ba601a443eb037d83ed1dc6185258e60" %}
+{% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/sauna-ready-notification-with-light-saunum/986784" %}
 <!-- markdownlint-enable MD034 -->
 
 {% details "Example YAML configuration" %}
 
-{% raw %}
-
 ```yaml
-blueprint:
-  name: Sauna Ready Notification with Light
-  description: Sends a notification and turns on the sauna light when the target temperature is reached
-  domain: automation
-  input:
-    sauna_climate:
-      name: Sauna Climate Entity
-      description: The climate entity that controls your sauna
-      selector:
-        entity:
-          domain: climate
-    sauna_light:
-      name: Sauna Light Entity
-      description: The light entity in your sauna
-      selector:
-        entity:
-          domain: light
-    notify_device:
-      name: Mobile Device
-      description: Device to send notification to
-      selector:
-        device:
-          filter:
-            - integration: mobile_app
-    notification_title:
-      name: Notification Title
-      description: Title for the notification
-      default: "Sauna is Ready!"
-      selector:
-        text:
-    notification_message:
-      name: Notification Message
-      description: Message body
-      default: "Your sauna has reached {target_temperature}°C. Enjoy!"
-      selector:
-        text:
-          multiline: true
+alias: "Sauna ready notification with light"
+description: >-
+  Sends a notification and turns on the sauna light when the target
+  temperature is reached.
 
 mode: restart
 
 variables:
-  sauna_climate: !input sauna_climate
-  notification_message: !input notification_message
+  notification_title: "Sauna is Ready!"
+  notification_message: "Your sauna has reached {target_temperature}°C. Enjoy!"
 
-trigger:
-  - platform: state
-    entity_id: !input sauna_climate
-    to: "heat"
+triggers:
+  - trigger: state
+    entity_id: climate.saunum_leil
+    to: heat
     from: "off"
-    id: session_start
 
-action:
-  - wait_template: >
-      {% set current = state_attr(sauna_climate, 'current_temperature') | float(0) %}
-      {% set target = state_attr(sauna_climate, 'temperature') | float(0) %}
+actions:
+  - wait_template: >-
+      {% set current = state_attr('climate.saunum_leil', 'current_temperature') | float(0) %}
+      {% set target = state_attr('climate.saunum_leil', 'temperature') | float(0) %}
       {{ current >= target }}
     continue_on_timeout: false
   - action: light.turn_on
     target:
-      entity_id: !input sauna_light
-  - device_id: !input notify_device
-    domain: mobile_app
-    type: notify
-    title: !input notification_title
-    message: >
-      {% set target_temperature = state_attr(sauna_climate, 'temperature') | int %}
-      {{ notification_message.replace('{target_temperature}', target_temperature | string) }}
-```
+      entity_id: light.saunum_leil
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      title: "{{ notification_title }}"
+      message: >-
+        {% set target_temperature = state_attr('climate.saunum_leil', 'temperature') | int %}
+        {{ notification_message.replace('{target_temperature}', target_temperature | string) }}
 
-{% endraw %}
+```
 
 {% enddetails %}
 

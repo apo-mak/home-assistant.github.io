@@ -1,28 +1,18 @@
 ---
-title: Powerfox
-description: Instructions on how to integrate Powerfox within Home Assistant.
-ha_category:
-  - Energy
-  - Sensor
+description: Instructions on how to integrate Powerfox Cloud within Home Assistant.
 ha_release: 2025.1
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@klaasnicolaas'
 ha_domain: powerfox
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: silver
-ha_zeroconf: true
 ---
 
-The **Powerfox** {% term integration %} allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) devices, by using their cloud API and fetching the data in Home Assistant.
+The **Powerfox Cloud** {% term integration %} allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) devices, by using their cloud API and fetching the data in Home Assistant.
 
 [Powerfox](https://www.powerfox.energy/) is a German company that provides smart meters (Poweropti) for reading electricity, water, gas, and heat. They have their own cloud platform where you can monitor the usage of your devices and get insights into your energy consumption.
 
 The Powerfox FLOW device delivers its measurements via a daily/hourly report endpoint, while other devices provide real-time data.
+
+{% note %}
+If you have a **PA 201901**, **PA 201902**, or **PB 202001** (poweropti+) and prefer to poll your device locally without relying on the cloud, see the [Powerfox Local](/integrations/powerfox_local) integration.
+{% endnote %}
 
 {% include integrations/config_flow.md %}
 
@@ -62,8 +52,6 @@ This integration does not provide additional actions.
 Use this automation to keep an eye on sudden peaks in your electricity usage. When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example by switching off large loads).
 
 {% details "Example YAML automation" %}
-{% raw %}
-
 ```yaml
 alias: "Powerfox high usage alert"
 description: "Notify me when the Powerfox meter reports sustained high power draw."
@@ -74,13 +62,13 @@ triggers:
     for:
       minutes: 2
 actions:
-  - action: notify.mobile_app_phone
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
     data:
       title: "High consumption detected"
       message: "Powerfox currently reports {{ states('sensor.poweropti_power') }} W."
 ```
-
-{% endraw %}
 {% enddetails %}
 
 Replace the threshold value, and the `notify` target with the entities that exist in your installation.
@@ -136,7 +124,7 @@ FLOW data is exposed via the Powerfox report endpoint and provides daily/hourly 
 - **Average consumption energy today (kWh)**: Average hourly energy consumption observed so far today.
 - **Maximum gas cost today (€)**: Highest hourly gas cost observed so far today.
 
-The energy-based variants are disabled by default in the entity registry. Enable them if you have a gas-to-kWh conversion configured in Powerfox.
+The energy-based variants are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in the entity registry. Enable them if you have a gas-to-kWh conversion configured in Powerfox.
 
 ## Troubleshooting
 

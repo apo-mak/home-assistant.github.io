@@ -1,28 +1,7 @@
 ---
-title: Axis
 description: Integration between network devices from Axis Communications with Home Assistant.
-ha_category:
-  - Binary sensor
-  - Camera
-  - Light
-  - Switch
-ha_config_flow: true
 ha_release: 0.45
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Kane610'
 ha_domain: axis
-ha_qa_scale: platinum
-ha_zeroconf: true
-ha_ssdp: true
-ha_dhcp: true
-ha_platforms:
-  - binary_sensor
-  - camera
-  - diagnostics
-  - light
-  - switch
-ha_integration_type: device
 ---
 
 [Axis Communications](https://www.axis.com/) devices are surveillance cameras, speakers, access control and other security-related network connected hardware. Event API works with firmware 5.50 and newer.
@@ -70,6 +49,7 @@ The following sensor types are supported:
 - Sound detection
 - Day/night mode
 - Inputs and Supervised Inputs
+- Air quality alarms, vaping or smoking, and sensor masking on air quality sensors such as the Axis D6310
 
 ## Camera
 
@@ -85,9 +65,29 @@ If this setting is disabled (default) it will use camera default stream settings
 A Video source (view area) defines a subsection of the camera's sensor typically a more focused area of interest. Additional view areas can be configured on the device.
 If this setting is disabled (default) it will use the camera default source.
 
+## Event
+
+The Axis I8116-E Intercom is supported with a **Doorbell** event entity. This event entity is triggered when the doorbell button is pressed, allowing you to create automations or notifications in response to doorbell activity.
+
 ## Light
 
 Control brightness and state of IR LED lights connected to device.
+
+## Sensor
+
+Air quality sensors, such as the Axis D6310, report these values:
+
+- Temperature
+- Humidity
+- Carbon dioxide (CO2)
+- Particulate matter (PM1, PM2.5, PM4, and PM10)
+- Air quality index (AQI)
+- VOC index
+- NOx index
+- Heat index
+- Humidex
+
+A sensor is only created for the values the device reports.
 
 ## Switch
 
@@ -95,3 +95,6 @@ The following controllable port types are supported:
 
 - Output
 - Relay
+- Virtual input
+
+Devices that support virtual inputs get a **Virtual input** switch for each of them. These switches are disabled by default; enable the ones you need. Turning a virtual input on or off can trigger action rules on the device, for example to start a recording or set an output port. A virtual input stays on until it is turned off.

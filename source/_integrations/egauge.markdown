@@ -1,21 +1,10 @@
 ---
-title: eGauge
 description: eGauge Energy Monitors
 ha_release: 2026.1
-ha_category:
-  - Energy
-ha_quality_scale: bronze
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@neggert'
 ha_domain: egauge
-ha_integration_type: device
 related:
   - url: https://www.egauge.net/
     title: eGauge Home
-ha_platforms:
-  - sensor
-ha_config_flow: true
 ---
 
 The **eGauge** {% term integration %} is used to integrate with [eGauge energy monitors](https://www.egauge.net). eGauge provides energy monitors for residential and commercial applications. They are commonly used with solar energy installations. The eGauge integration can expose sensor readings from eGauge devices into Home Assistant, including energy meters that work with the Energy Dashboard.
@@ -84,6 +73,8 @@ The **eGauge** integration provides the following entities:
 ### Sensors
 
 - **Power and energy**: Each power register on the eGauge will appear as two Home Assistant sensors: one reporting current power and the other reporting cumulative total energy usage.
+- **Voltage**: Each voltage register on the eGauge will appear as a Home Assistant sensor reporting the electrical voltage in volts (V).
+**Current**: Each current register on the eGauge will appear as a Home Assistant sensor reporting the electrical current in amperes (A).
 
 ### Data updates
 
@@ -91,7 +82,7 @@ The **eGauge** integration {% term polling polls %} the device every 30 seconds.
 
 ## Known limitations
 
-- The integration currently only supports power registers.
+- The integration currently only supports a subset of register types. See [Sensor](#sensors) for this list of supported types.
 - The integration is currently read-only and cannot modify settings on the eGauge device.
 
 ## Troubleshooting

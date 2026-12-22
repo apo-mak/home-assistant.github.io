@@ -4,7 +4,7 @@ product_name: ESP32-S3-BOX-3
 device_name_entry: ESP32-S3-BOX-3
 related:
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Home Assistant Cloud
+    title: Home Assistant Link
   - docs: /voice_control/voice_remote_local_assistant
     title: Assist Pipeline
   - docs: /voice_control/s3_box_voice_assistant/
@@ -44,7 +44,7 @@ The chart shows the default illustrations. The next steps show you how to change
 ### Prerequisites
 
 - Latest version of Home Assistant, installed with the Home Assistant Operating System
-- [Home Assistant Cloud](/voice_control/voice_remote_cloud_assistant/) or a manually configured [Assist Pipeline](/voice_control/voice_remote_local_assistant)
+- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) or a manually configured [Assist Pipeline](/voice_control/voice_remote_local_assistant)
 - [ESP32-S3-BOX-3](https://www.aliexpress.us/item/1005005920207976.html). The ESP32-S3-BOX-Lite or the ESP32-S3-BOX also work, but they are not currently on the market.
 - Successfully completed the [ESP32-S3-BOX-3 voice assistant](/voice_control/s3_box_voice_assistant/) tutorial
 
@@ -61,7 +61,7 @@ Before you can import new illustrations, you need to install the ESPHome app (fo
    ![Adopt the ESP32-S3-BOX-3 in the ESPHome app](/images/assist/esp32-adopt-s3.png)
 5. If you like, give it a new name. Then, select **Adopt**.
    - Adopting an ESPHome device allows us to customize the existing software.
-   - **Result**: The status will change to **Online**.
+   - Result: The status will change to **Online**.
 6. Now that you have set up the ESPHome app, continue with one of the 2 different methods to add custom images:
    - [Option 1: Using images from a community repository](#option-1-using-images-from-a-community-repository)
    - [Option 2: Using your own images](#option-2-using-your-own-illustrations)
@@ -74,7 +74,7 @@ If you want to use your own images, skip this procedure and go to [Option 2: Usi
 #### To use images from the community
 
 1. On the **ESP32-S3-BOX-3** app, select edit.
-   - **Result**: An editor opens, showing the configuration file.
+   - Result: An editor opens, showing the configuration file.
    ![ESP32-S3-BOX-3 config file](/images/assist/esp32-adopt-s3-01.png)
 2. For inspiration, we have prepared some images for you.
    - Check them out in this [repository](https://github.com/jlpouffier/home-assistant-s3-box-community-illustrations/tree/main/frenck/illustrations).
@@ -133,7 +133,7 @@ If your images have transparency, you can define the background color in the con
    - There's a [template](#to-draw-your-own-images) for it.
 2. Copy all 6 images into a folder. For example: `voice_assistant_gfx`.
 3. Make sure you have [access to your configuration files](/common-tasks/os/#configuring-access-to-files).
-   - [Install the Samba app](/common-tasks/os/#installing-and-using-the-samba-app).
+   - [Install the Samba app](/common-tasks/os/#installing-and-using-the-samba-share-app).
    - This allows you to copy multiple files at once.
 4. Copy your image folder into the configuration folder:
    - Open the `config` folder and open the `ESPHome` folder.
@@ -144,7 +144,7 @@ If your images have transparency, you can define the background color in the con
 
 1. In Home Assistant, go to [**Settings** > **Apps** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome), and **Open Web UI**.
 2. On the **ESP32-S3-BOX-3** app, select edit.
-   - **Result**: An editor opens, showing the configuration file.
+   - Result: An editor opens, showing the configuration file.
    ![ESP32-S3-BOX-3 config file](/images/assist/esp32-adopt-s3-01.png)
 
 3. To add your images, add the following lines into the `substitutions` block.
@@ -216,7 +216,7 @@ You can change the on-device wake word (microWakeWord) that is used on your S3-B
 1. If you haven't done so already, [adopt the device in the ESPHome app](#adopting-the-device-in-the-esphome-app).
 2. In Home Assistant, go to [**Settings** > **Apps** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome), and **Open Web UI**.
 3. On the **ESP32-S3-BOX-3** entry, select edit.
-   - **Result**: An editor opens, showing the configuration file.
+   - Result: An editor opens, showing the configuration file.
    ![ESP32-S3-BOX-3 config file](/images/assist/esp32-adopt-s3-01.png)
 
 4. To change the wake word, add the following line into the `substitutions` block.
@@ -234,8 +234,6 @@ You can change the on-device wake word (microWakeWord) that is used on your S3-B
 6. Select the **ESPHome** integration. Under **Devices**, you should see the **ESP32-S3-BOX** listed.
     - On the ESP32-S3-BOX-3 entry, select **Device** to open the device page.
     - Under **Wake word engine location**, select **On device**.
-
-      ![ESP32-S3-BOX-3 on device wake word processing](/images/assist/wake_word_engine_location.png)
 
 7. Now, speak a command to test the new setting. For example, *Hey Jarvis, turn on the light*.
 

@@ -1,32 +1,7 @@
 ---
-title: Bond
 description: Instructions on setting up Bond Bridge within Home Assistant.
-ha_category:
-  - Button
-  - Cover
-  - Fan
-  - Hub
-  - Light
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.113
 ha_domain: bond
-ha_codeowners:
-  - '@bdraco'
-  - '@prystupa'
-  - '@joshs85'
-  - '@marciogranzotto'
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - switch
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 The **Bond** {% term integration %} allows you to control appliances through your [Bond Bridge](https://bondhome.io/). Duplicates your RF remote control.
@@ -36,6 +11,7 @@ Supported devices (see Requirements section below):
 - Ceiling fans
 - Shades
 - Fireplaces
+- Lights
 
 ## Tested Bond devices
 
@@ -58,47 +34,21 @@ This integration supports Bond bridges with firmware v2.10.x and up.
 Bond bridges with firmware v2.9.x and lower will **not** work correctly. Please
 upgrade your firmware from Bond app before adding this integration.
 
+## Lights
+
+Bond lights support the features their device advertises:
+
+- On/off for every light
+- Brightness for dimmable lights
+- Color temperature for lights that support it
+- Color (hue and saturation) for lights that support the Bond color feature, such as RGB light controllers
+
+Bond does not report whether a light that supports both color and color temperature is showing a color or a white temperature.
+Home Assistant shows the mode it last set, and keeps it across restarts.
+
 ## BPUP support (Push updates)
 
 Firmware version 2.10.8 or newer is required for push updates. The integration
 will fallback to polling for 2.10.x versions lower than .8
 
-### Action `bond.set_fan_speed_tracked_state`
-
-Sets the tracked fan speed for a bond fan.
-Calling this action will change the tracked speed of the fan but not transmit any signal to make the device change speed.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings of `entity_id`s.
-| `speed` | no | Speed as a percentage.
-
-### Action `bond.set_switch_power_tracked_state`
-
-Sets the tracked power state of a bond switch.
-Calling this action will change the tracked power state of any bond switch but not transmit any signal to make the device change its state.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings of `entity_id`s.
-| `power_state` | no | Boolean power state.
-
-### Action `bond.set_light_power_tracked_state`
-
-Sets the tracked power state of a bond light.
-Calling this {% term action %} will change the tracked power state of any bond light but not transmit any signal to make the device change its state.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings of `entity_id`s.
-| `power_state` | no | Boolean power state.
-
-### Action `bond.set_light_brightness_tracked_state`
-
-Sets the tracked brightness state of a bond light
-Calling this {% term action %} will change the tracked brightness state of any bond light but not transmit any signal to make the device change its state.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings of `entity_id`s.
-| `brightness` | no | brightness as an integer between 0 and 255
+{% include integrations/actions.md %}
